@@ -1,5 +1,9 @@
 ## [0.8.1] - 2026-10-19
 
+### Fixed
+- **Route prefix**: The HUD loads on servers that use a route prefix.
+- **Auto-populate on token creation**: Only the user who drops a token fills its HUD. Before, every connected GM did it too, which could raise "does not exist in the EmbeddedCollection" errors.
+
 ### Changed
 - **Internal cleanup**: Continued tidying up how the HUD talks to the game-system add-ons (dnd5e, Pathfinder, DC20) and how it tracks its own on-screen pieces internally, removed some leftover unused code, and added more automated tests. Nothing about how the HUD looks, feels, or plays has changed.
 
