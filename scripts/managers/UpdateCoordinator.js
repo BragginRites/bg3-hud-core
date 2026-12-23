@@ -172,11 +172,14 @@ export class UpdateCoordinator {
             'alpha', 'sort', 'width', 'height', 'scale',
             'lockRotation', 'mirrorX', 'mirrorY', 'tint',
             'displayName', 'displayBars', 'bar1', 'bar2', 'disposition',
-            'flags', 'actor', 'actorId', 'effects', 'ring', 'ovrl', 'subject'
+            'flags', 'actor', 'effects', 'ring', 'ovrl', 'subject'
         ];
         const changedKeys = Object.keys(changes || {});
-        const shouldIgnore = changedKeys.length === 0
-            || changedKeys.every(key => ignoredProperties.includes(key));
+        // A Token pointed at a different Actor (dnd5e wild shape / polymorph on a linked
+        // Actor, and reverting) is a new creature, whatever else the update carries.
+        const actorSwapped = changedKeys.includes('actorId');
+        const shouldIgnore = !actorSwapped && (changedKeys.length === 0
+            || changedKeys.every(key => ignoredProperties.includes(key)));
 
         if (shouldIgnore) {
             return;
