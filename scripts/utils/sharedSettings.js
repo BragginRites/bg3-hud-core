@@ -10,7 +10,12 @@ const CORE_ID = 'bg3-hud-core';
 const NOT_SHARED = new Set([
     `${CORE_ID}.uiEnabled`,
     `${CORE_ID}.debugLogging`,
-    `${CORE_ID}.sharedSettingsStamp`
+    `${CORE_ID}.sharedSettingsStamp`,
+    // Each player's own HUD locks
+    `${CORE_ID}.lockSettings`,
+    `${CORE_ID}.masterLockEnabled`,
+    // Legacy theme store, migrated into themeGeneral
+    `${CORE_ID}.themeCustom`
 ]);
 
 /**
@@ -42,18 +47,26 @@ export async function sendSettingsToPlayers() {
     await game.settings.set(CORE_ID, 'sharedPlayerSettings', { stamp: Date.now(), values });
 }
 
-/** Player: apply the GM's snapshot if this client has not already. */
+/**
+ * Player: apply the GM's snapshot if this client has not already.
+ * @returns {Promise<boolean>} True when a new snapshot was applied
+ */
 export async function applySharedSettings() {
-    if (game.user.isGM) return;
+    if (game.user.isGM) return false;
     const shared = game.settings.get(CORE_ID, 'sharedPlayerSettings');
-    if (!shared?.stamp || shared.stamp === game.settings.get(CORE_ID, 'sharedSettingsStamp')) return;
+    if (!shared?.stamp || shared.stamp === game.settings.get(CORE_ID, 'sharedSettingsStamp')) return false;
 
     const allowed = new Set(shareableSettingIds(game.settings.settings));
     for (const [id, value] of Object.entries(shared.values || {})) {
         if (!allowed.has(id)) continue;
         const [moduleId, key] = splitId(id);
         if (JSON.stringify(game.settings.get(moduleId, key)) === JSON.stringify(value)) continue;
-        await game.settings.set(moduleId, key, value);
+        try {
+            await game.settings.set(moduleId, key, value);
+        } catch (error) {
+            console.warn(`bg3-hud-core | Could not apply shared setting ${id}`, error);
+        }
     }
     await game.settings.set(CORE_ID, 'sharedSettingsStamp', shared.stamp);
+    return true;
 }

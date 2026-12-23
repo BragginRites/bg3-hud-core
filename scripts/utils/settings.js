@@ -191,7 +191,12 @@ export function registerSettings() {
         config: false,
         type: Object,
         default: { stamp: 0, values: {} },
-        onChange: () => applySharedSettings()
+        // Already-connected players: theme and some display settings have no onChange of their own
+        onChange: async () => {
+            if (!await applySharedSettings()) return;
+            await applyTheme();
+            await ui.BG3HUD_APP?.refresh();
+        }
     });
 
     game.settings.register(MODULE_ID, 'sharedSettingsStamp', {
