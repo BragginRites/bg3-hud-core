@@ -210,6 +210,13 @@
       "AutoPopulate": {
         "Options": "Options",
         "HotbarGrid": "Hotbar Grid {number}"
+      },
+      "SendToPlayers": {
+        "Name": "Send my HUD settings to players",
+        "Label": "Send to players",
+        "Hint": "Copies your personal HUD settings (scale, theme, target selector and so on) to every player, now or when they next join. They can still change them afterwards.",
+        "Confirm": "Replace every player's personal HUD settings with yours?",
+        "Done": "Your HUD settings were sent to players."
       }
     },
     "Controls": {

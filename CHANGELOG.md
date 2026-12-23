@@ -1,6 +1,10 @@
 ## [0.8.1] - 2026-10-19
 
+### Added
+- **Send settings to players**: A GM can copy their own HUD settings to every player from the module settings. Players can still change them afterwards.
+
 ### Fixed
+- **Wild shape and polymorph**: The HUD follows a Token that switches to a different Actor, including on revert.
 - **Route prefix**: The HUD loads on servers that use a route prefix.
 - **Auto-populate on token creation**: Only the user who drops a token fills its HUD. Before, every connected GM did it too, which could raise "does not exist in the EmbeddedCollection" errors.
 

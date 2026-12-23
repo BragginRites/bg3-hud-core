@@ -4,6 +4,7 @@ import { registerSettings, applyMacrobarCollapseSetting, applyContainerRowSettin
 import { TooltipManager } from './managers/TooltipManager.js';
 import { TargetSelectorManager } from './managers/TargetSelectorManager.js';
 import { Logger } from './utils/logger.js';
+import { applySharedSettings } from './utils/sharedSettings.js';
 
 /**
  * BG3 HUD Core Module
@@ -24,6 +25,13 @@ Hooks.once('init', () => {
 
 Hooks.once('ready', async () => {
     Logger.info('Initializing');
+
+    // A player takes the GM's sent settings before anything reads them
+    try {
+        await applySharedSettings();
+    } catch (error) {
+        Logger.error('Could not apply the GM\'s shared settings:', error);
+    }
 
     // Apply theme CSS variables early
     await applyTheme();

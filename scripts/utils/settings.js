@@ -1,6 +1,7 @@
 import { ThemeSettingDialog } from '../components/ui/ThemeSettingDialog.js';
 import { PortraitDataConfigDialog } from '../components/ui/PortraitDataConfigDialog.js';
 import { createSettingsSubmenu } from '../api/SettingsSubmenu.js';
+import { applySharedSettings, sendSettingsToPlayers } from './sharedSettings.js';
 
 /**
  * Base theme CSS variables - defaults that can be overridden
@@ -179,6 +180,53 @@ export function registerSettings() {
                 keys: ['showRangeIndicators', 'rangeIndicatorShape', 'rangeIndicatorAnimation', 'rangeIndicatorLineWidth', 'rangeIndicatorColor']
             }
         ]
+    });
+
+    // ========================================
+    // GM: send my settings to players
+    // ========================================
+
+    game.settings.register(MODULE_ID, 'sharedPlayerSettings', {
+        scope: 'world',
+        config: false,
+        type: Object,
+        default: { stamp: 0, values: {} },
+        onChange: () => applySharedSettings()
+    });
+
+    game.settings.register(MODULE_ID, 'sharedSettingsStamp', {
+        scope: 'client',
+        config: false,
+        type: Number,
+        default: 0
+    });
+
+    class SendSettingsMenu extends foundry.applications.api.ApplicationV2 {
+        static DEFAULT_OPTIONS = {
+            window: { frame: false, positioned: false, resizable: false, minimizable: false },
+            tag: 'div'
+        };
+
+        async render() {
+            const confirmed = await foundry.applications.api.DialogV2.confirm({
+                window: { title: game.i18n.localize('bg3-hud-core.Settings.SendToPlayers.Name') },
+                content: `<p>${game.i18n.localize('bg3-hud-core.Settings.SendToPlayers.Confirm')}</p>`
+            });
+            if (confirmed) {
+                await sendSettingsToPlayers();
+                ui.notifications.info(game.i18n.localize('bg3-hud-core.Settings.SendToPlayers.Done'));
+            }
+            return this;
+        }
+    }
+
+    game.settings.registerMenu(MODULE_ID, 'sendSettingsMenu', {
+        name: 'bg3-hud-core.Settings.SendToPlayers.Name',
+        label: 'bg3-hud-core.Settings.SendToPlayers.Label',
+        hint: 'bg3-hud-core.Settings.SendToPlayers.Hint',
+        icon: 'fas fa-share-from-square',
+        type: SendSettingsMenu,
+        restricted: true
     });
 
     // ========================================
