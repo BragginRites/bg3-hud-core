@@ -11,7 +11,7 @@
  *   import { Logger } from './utils/logger.js';           // core
  *   Logger.debug('token swap', token.name);
  *
- *   import { createLogger } from '/modules/bg3-hud-core/scripts/utils/logger.js'; // adapters
+ *   import { createLogger } from '../../bg3-hud-core/scripts/utils/logger.js'; // adapters (from scripts/module.js)
  *   const log = createLogger('bg3-hud-dnd5e');
  *   log.warn('activity shape unexpected', item);
  */
