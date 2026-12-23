@@ -210,6 +210,13 @@
       "AutoPopulate": {
         "Options": "Opcje",
         "HotbarGrid": "Siatka paska skrótów {number}"
+      },
+      "SendToPlayers": {
+        "Name": "Wyślij moje ustawienia HUD graczom",
+        "Label": "Wyślij graczom",
+        "Hint": "Kopiuje twoje osobiste ustawienia HUD (skalę, motyw, wybór celów itd.) wszystkim graczom, od razu lub gdy dołączą. Później nadal mogą je zmienić.",
+        "Confirm": "Zastąpić osobiste ustawienia HUD wszystkich graczy twoimi?",
+        "Done": "Twoje ustawienia HUD zostały wysłane graczom."
       }
     },
     "Controls": {

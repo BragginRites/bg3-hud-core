@@ -210,6 +210,13 @@
       "AutoPopulate": {
         "Options": "Opções",
         "HotbarGrid": "Grade {number} da Hotbar"
+      },
+      "SendToPlayers": {
+        "Name": "Enviar minhas configurações da HUD aos jogadores",
+        "Label": "Enviar aos jogadores",
+        "Hint": "Copia suas configurações pessoais da HUD (escala, tema, seletor de alvos etc.) para todos os jogadores, agora ou quando entrarem. Eles ainda podem alterá-las depois.",
+        "Confirm": "Substituir as configurações pessoais da HUD de todos os jogadores pelas suas?",
+        "Done": "Suas configurações da HUD foram enviadas aos jogadores."
       }
     },
     "Controls": {
